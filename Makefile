@@ -8,7 +8,7 @@ BUILD_DIR		= Build
 ##### Options #####
 
 # Use LL library instead of HAL, y:yes, n:no
-USE_LL_LIB ?= n
+USE_LL_LIB ?= y
 # Enable printf float %f support, y:yes, n:no
 ENABLE_PRINTF_FLOAT	?= n
 # Build with FreeRTOS, y:yes, n:no
@@ -24,15 +24,15 @@ FLASH_PROGRM	?= pyocd
 
 #ARM_TOOCHAIN	?= /opt/gcc-arm/gcc-arm-11.2-2022.02-x86_64-arm-none-eabi/bin
 #ARM_TOOCHAIN	?= /opt/gcc-arm/arm-gnu-toolchain-11.3.rel1-x86_64-arm-none-eabi/bin
-ARM_TOOCHAIN	?= /opt/gcc-arm/arm-gnu-toolchain-12.2.rel1-x86_64-arm-none-eabi/bin
-
+#ARM_TOOCHAIN	?= /opt/gcc-arm/arm-gnu-toolchain-12.2.rel1-x86_64-arm-none-eabi/bin
+ARM_TOOCHAIN =
 # path to JLinkExe
 JLINKEXE		?= /opt/SEGGER/JLink/JLinkExe
 # JLink device type, options:
 #   PY32F002AX5, 
 #   PY32F003X4, PY32F003X6, PY32F003X8, 
 #   PY32F030X4, PY32F030X6, PY32F030X7, PY32F030X8
-JLINK_DEVICE	?= PY32F030X8
+JLINK_DEVICE	?= PY32F002AX5
 # path to PyOCD, 
 PYOCD_EXE		?= pyocd
 # PyOCD device type, options: 
@@ -40,19 +40,19 @@ PYOCD_EXE		?= pyocd
 #   py32f003x4,  py32f003x6, py32f003x8, 
 #   py32f030x3,  py32f030x4, py32f030x6, py32f030x7, py32f030x8
 #   py32f072xb
-PYOCD_DEVICE	?= py32f030x8
+PYOCD_DEVICE	?= py32f002ax5
 
 
 ##### Paths ############
 
 # Link descript file: py32f002ax5.ld, py32f003x6.ld, py32f003x8.ld, py32f030x6.ld, py32f030x8.ld
-LDSCRIPT		= Libraries/LDScripts/py32f030x8.ld
+LDSCRIPT		= Libraries/LDScripts/py32f002ax5.ld
 # Library build flags: 
 #   PY32F002Ax5, 
 #   PY32F003x4, PY32F003x6, PY32F003x8, 
 #   PY32F030x3, PY32F030x4, PY32F030x6, PY32F030x7, PY32F030x8, 
 #   PY32F072xB
-LIB_FLAGS       = PY32F030x8
+LIB_FLAGS       = PY32F002Ax5
 
 # C source folders
 CDIRS	:= User \

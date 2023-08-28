@@ -21,7 +21,7 @@
   */
 
 /* Includes ------------------------------------------------------------------*/
-#include "py32f0xx_hal.h"
+//#include "py32f0xx_.h"
 #include "py32f0xx_it.h"
 
 /* Private includes ----------------------------------------------------------*/
@@ -72,7 +72,7 @@ void PendSV_Handler(void)
   */
 void SysTick_Handler(void)
 {
-  HAL_IncTick();
+  //HAL_IncTick();
 }
 
 /******************************************************************************/
