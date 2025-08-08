@@ -1,24 +1,24 @@
-# py32f0-template
+# Completed-FS1R
 
-* Template project for Puya PY32F0 MCU
+* Based on template for Puya PY32F0 MCU (https://github.com/IOsetting/py32f0-template) and TI's DIT4096 chip.
+* Because the TI DIT doesn't support hardware-control mode with 18-bit right justified I2S format, a cheap MCU is used to configure it.
+* Allows YAMAHA FS1R generates digital output, bypassing the awful D/A converter.
+* Outputs bit-exact 24-bit (18-bit effective) PCM word at fixed 48kHz sample rate.
+
 * Supports GNU Arm Embedded Toolchain
 * Supports J-Link and DAPLink/PyOCD programmers
 * Supports IDE: VSCode
 
-# Puya PY32F0 Family
+# Components used:
 
 * PY32F002A
   * PY32F002Ax5(20KB Flash/3KB RAM)
-* PY32F003
-  * PY32F003x4(16KB Flash/2KB RAM), PY32F003x6(32KB Flash/4KB RAM), PY32F003x8(64KB Flash/8KB RAM)
-* PY32F030
-  * PY32F030x4(16KB Flash/2KB RAM), PY32F030x6(32KB Flash/4KB RAM), PY32F030x7(48KB Flash/6KB RAM), PY32F030x8(64KB Flash/8KB RAM)
-* PY32F072
-  * PY32F072xB(128KB Flash/16KB RAM)
+* DIT4096
+  * TI's S/PDIF transmitter
 
 **Note**
 
-PY32F002A, PY32F003 and PY32F030 are highly likely to share the same core. Therefore, when it comes to coding and programming, you can treat all of them as PY32F030.
+Wiring with care, Schematic diagram is in `pcb` folder.
 
 # File Structure
 
@@ -46,12 +46,12 @@ PY32F002A, PY32F003 and PY32F030 are highly likely to share the same core. There
 │   └── SVD                     # SVD files
 ├── README.md
 ├── rules.mk                    # Pre-defined rules include in Makefile 
-└── User                        # User application code
+└── User                        # User application code (DIT4096 configuration firmware)
 ```
 
 # Requirements
 
-* PY32F0 EVB or boards of PY32F002/003/030 series
+* A transmitter PCB
 * Programmer
   * J-Link: J-Link OB programmer
   * PyOCD: DAPLink or J-Link
@@ -76,7 +76,7 @@ sudo chown -R root:root arm-gnu-toolchain-12.2.rel1-x86_64-arm-none-eabi/
 
 Clone this repository to local workspace
 ```bash
-git clone https://github.com/IOsetting/py32f0-template.git
+git clone https://github.com/rgwan/completed-fs1r
 ```
 
 ## 3. Install SEGGER J-Link Or PyOCD
@@ -242,10 +242,6 @@ If Cortex Debug cannot find JLinkGDBServerCLExe, add the following line to setti
 ```
 "cortex-debug.JLinkGDBServerPath": "/opt/SEGGER/JLink/JLinkGDBServerCLExe",
 ```
-
-# Try Other Examples
-
-More examples can be found in *Examples* folder, copy and replace the files under *User* folder to try different examples.
 
 # Links
 
