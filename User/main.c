@@ -88,7 +88,7 @@ static uint8_t DIT4096_Read(uint8_t reg_addr)
   uint8_t data = 0;
   CSN_LOW;
   SPI_TxRxByte(0x80 | (reg_addr & 0x3F)); /* R/W = 1, step = 0 */
-  SPI_TxRxByte(0xff); // dummy cycle
+  SPI_TxRxByte(0x00); // dummy cycle
   data = SPI_TxRxByte(0xff);
   CSN_HIGH;
 #if DEBUG
@@ -101,7 +101,7 @@ static void DIT4096_Write(uint8_t reg_addr, uint8_t reg_data)
 {
   CSN_LOW;
   SPI_TxRxByte(0x00 | (reg_addr & 0x3F)); /* R/W = 0, step = 0 */
-  SPI_TxRxByte(0xff); // dummy cycle
+  SPI_TxRxByte(0x00); // dummy cycle
   SPI_TxRxByte(reg_data);
   CSN_HIGH;
 #if DEBUG
@@ -109,7 +109,7 @@ static void DIT4096_Write(uint8_t reg_addr, uint8_t reg_data)
 #endif
 }
 
-#define PRO
+//#define PRO
 
 static void DIT4096_UpdateUA(void)
 { /* 48kHz mode */
@@ -142,13 +142,17 @@ static void DIT4096_UpdateUA(void)
   DIT4096_Write(0x0b, 0x85); /* CATE=SYNTHESIZER, original */
 
   DIT4096_Write(0x0c, 0x10); /* CHANNEL 1 */
-  DIT4096_Write(0x0d, 0x20); /* CHANNEL 1 */
+  DIT4096_Write(0x0d, 0x20); /* CHANNEL 2 */
+
+  DIT4096_Write(0x0e, 0x02); /* 48kHz */
+  DIT4096_Write(0x0f, 0x02); /* 48kHz */
 #endif
-  for(i = 0; i < 64; i++)
-    DIT4096_Read(i);
 
   DIT4096_Write(0x07, 0x00); /* Enable UA transfer */
   printf("Update UA done\r\n");
+  
+  for(i = 0; i < 64; i++)
+    DIT4096_Read(i);
 }
 
 static void DIT4096_Config(void)
@@ -159,10 +163,11 @@ static void DIT4096_Config(void)
   for(i = 0; i < 64; i++)
     DIT4096_Read(i);
 
-  DIT4096_Write(0x02, 0x06); /* POWERDOWN = FALSE, 512fs */
   DIT4096_Write(0x03, 0x18); /* WLEN = 18bits, Right justified, rising edge, L=H */
 
   DIT4096_Write(0x05, 0x01); /* DON'T MASK BTI */
+  DIT4096_Write(0x02, 0x06); /* POWERDOWN = FALSE, 512fs */
+
   LL_mDelay(10);
   DIT4096_UpdateUA();
 
